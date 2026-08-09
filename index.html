@@ -1,99 +1,84 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="ZYSHAM helps Indian CBSE students find their way through school and college choices." />
-    <title>ZYSHAM | Find your way through school</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="site-shell">
-      <header class="topbar">
-        <button class="brand" data-view="home" aria-label="Go to home">ZYSHAM<span>.</span></button>
-        <div class="breadcrumbs" id="breadcrumbs">Home</div>
-        <button class="quiet-button" id="resetButton">Start over</button>
-      </header>
-
-      <main>
-        <section class="view active hero" id="home">
-          <p class="eyebrow">INDIA / CBSE / FIRST EDITION</p>
-          <div class="hero-grid">
-            <div>
-              <p class="kicker">A clearer way forward</p>
-              <h1>School choices are <em>big.</em><br />You do not have to make them alone.</h1>
-              <p class="hero-copy">ZYSHAM is an honest guide for the messy stretch between Class 10, entrance exams, and college. We make the options—and the hard parts—visible.</p>
-              <button class="primary" data-view="signup">Create your profile <span>→</span></button>
-              <p class="privacy-note">No password. No phone number. Just enough to make the guidance yours.</p>
-            </div>
-            <aside class="hero-card">
-              <div class="cat-portrait" aria-hidden="true">🐈</div>
-              <p class="eyebrow">MEET MISO</p>
-              <h2>Your honest study companion.</h2>
-              <p>“We will not pretend every path is easy. We will help you see what it really asks of you.”</p>
-            </aside>
-          </div>
-        </section>
-
-        <section class="view form-view" id="signup">
-          <p class="eyebrow">01 / CREATE ACCOUNT</p>
-          <h2>Let’s make this feel like <em>your</em> space.</h2>
-          <p class="lead">Use a Gmail address and the name you want to be known by. Your grade helps us show the right starting point.</p>
-          <form id="profileForm">
-            <label>Gmail ID<input type="email" required placeholder="you@gmail.com" /></label>
-            <label>Profile name<input id="profileName" type="text" required placeholder="Name or ID for your profile" /></label>
-            <div class="two-column">
-              <label>Current grade<select id="grade"><option value="10th">10th</option><option value="11th">11th</option><option value="12th">12th</option></select></label>
-              <label>Gender <small>(optional)</small><select><option>Prefer not to say</option><option>Girl</option><option>Boy</option><option>Non-binary</option></select></label>
-            </div>
-            <div class="notice">For now, Zysham is designed for CBSE students in India. You can change your journey later.</div>
-            <button class="primary" type="submit">Continue <span>→</span></button>
-          </form>
-        </section>
-
-        <section class="view" id="dashboard">
-          <header class="section-heading">
-            <p class="eyebrow" id="greeting">YOUR PERSONAL DASHBOARD</p>
-            <h2>Where are you<br /><em>right now?</em></h2>
-            <p>Pick what feels closest to your current reality. This is a starting point—not a permanent label.</p>
-          </header>
-          <div class="journey-grid">
-            <button class="journey-card" data-view="streams"><span>01</span><h3>Just finished Class 10</h3><p>I need to choose a stream and understand what each choice is really like.</p><b>Explore streams →</b></button>
-            <button class="journey-card" data-view="workspace"><span>02</span><h3>Mid-Class 11, feeling stuck</h3><p>I am navigating JEE, NEET, backlogs, or a plan that no longer feels right.</p><b>Open my workspace →</b></button>
-            <button class="journey-card"><span>03</span><h3>Class 12 & college choices</h3><p>I need to hold board exams, entrances, and college decisions together.</p><b>Coming soon →</b></button>
-          </div>
-        </section>
-
-        <section class="view" id="streams">
-          <header class="section-heading narrow">
-            <p class="eyebrow">POST 10TH / STREAM EXPLORER</p>
-            <h2>What do you genuinely<br /><em>enjoy studying?</em></h2>
-            <p>Not what sounds impressive. Not one exam score. Start with the work you would be willing to return to.</p>
-          </header>
-          <div class="stream-grid">
-            <article class="stream-card science"><span>SCIENCE</span><h3>Curiosity, concepts & consistent practice.</h3><p>Can open paths in engineering, medicine, research and more. It also asks for steady work, especially if you add an entrance exam.</p><button class="text-button" data-stream="Science">See the honest picture →</button></article>
-            <article class="stream-card commerce"><span>COMMERCE</span><h3>Business, numbers & how systems work.</h3><p>A broad foundation for finance, business, economics and professional courses. Talk to students who have lived it.</p><button class="text-button" data-stream="Commerce">See the honest picture →</button></article>
-            <article class="stream-card humanities"><span>HUMANITIES</span><h3>People, society & ideas that shape the world.</h3><p>A route into law, design, psychology, policy, media and much more. Your interests deserve a serious look.</p><button class="text-button" data-stream="Humanities">See the honest picture →</button></article>
-          </div>
-          <div class="truth-panel" id="truthPanel" hidden></div>
-        </section>
-
-        <section class="view workspace-view" id="workspace">
-          <aside class="workspace-side"><p class="eyebrow">MID-11TH / WORKSPACE</p><h2>Make the next move obvious.</h2><p>You do not have to fix the entire year today.</p><button class="primary small" id="taskToggle">+ Quick task</button></aside>
-          <div class="workspace-main">
-            <div class="progress-card"><div><span>Physics progress</span><b>42%</b></div><div class="progress"><i></i></div><p>Keep going: revise kinematics fundamentals before adding more chapters.</p></div>
-            <div class="plan-grid"><article><span>THIS WEEK</span><h3>One thing at a time.</h3><p>Clear the concepts blocking your next chapter before building a new backlog.</p></article><article><span>JEE / NEET REALITY CHECK</span><h3>Backlogs compound.</h3><p>Missing a foundation chapter is normal. Ignoring it makes later chapters unnecessarily hard.</p></article><article><span>YOUR PATH</span><h3>Science → JEE</h3><p>You can revisit any part of this journey from the path above.</p></article></div>
-          </div>
-        </section>
-      </main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zysham — Career Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="zip-screen" id="zipScreen" aria-label="Welcome to Zysham">
+    <div class="zip-story">
+      <div class="story-collage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="story-copy"><span>ZYSHAM / CAREER JOURNEY</span><h1>Figure your<br><em>life out.</em></h1><p>A calm place to explore, choose, and build your next step.</p></div>
     </div>
+    <div class="zipper" aria-hidden="true"></div>
+    <button class="zip-pull" id="zipPull" aria-label="Open Zysham"><b>Z</b><small>PULL TO START</small></button>
+    <div class="zip-profile">
+      <div class="zip-brand"><b>Z</b><strong>ZYSHAM</strong><span>Career Journey Platform</span></div>
+      <p class="eyebrow">YOUR CAREER WORKSPACE</p><h2>Welcome in.</h2>
+      <p class="muted">There is no password and no phone number. This local profile only makes the guidance fit your stage.</p>
+      <label>Gmail or email <input id="email" type="email" placeholder="you@example.com"></label>
+      <label>What should we call you? <input id="name" placeholder="Your name"></label>
+      <label>Where are you now?<select id="grade"><option>Class 10 — choosing a stream</option><option>Class 11 — finding my route</option><option>Class 12 — planning college</option></select></label>
+      <div class="guide-pick"><p>CHOOSE A GUIDE</p><button class="guide selected" data-guide="miso"><img src="assets/miso-peek.png" alt="Miso the cat"><span><b>Miso</b><small>honest about choices</small></span></button><button class="guide" data-guide="ollie"><img src="assets/ollie-peek.png" alt="Ollie the dog"><span><b>Ollie</b><small>steady with plans</small></span></button></div>
+      <button class="primary open-workspace" id="openWorkspace">Open my workspace <span>→</span></button>
+    </div>
+  </section>
 
-    <button class="mascot" id="mascotButton" aria-label="Talk to Miso"><span>🐈</span><i>?</i></button>
-    <aside class="mascot-message" id="mascotMessage" hidden><button class="close" data-close="mascotMessage" aria-label="Close">×</button><p class="eyebrow">MISO SAYS</p><p id="misoText">Pick a path with your eyes open. The hard bits become manageable once they are visible.</p></aside>
-    <aside class="task-panel" id="taskPanel" hidden><button class="close" data-close="taskPanel" aria-label="Close">×</button><p class="eyebrow">QUICK TASKS</p><form id="taskForm"><input id="taskInput" placeholder="e.g. finish kinematics notes" /><button aria-label="Add task">+</button></form><ul id="taskList"><li><label><input type="checkbox" /> Revise mole concept</label></li><li><label><input type="checkbox" /> Solve 10 kinematics problems</label></li></ul></aside>
-    <script src="app.js"></script>
-  </body>
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <button class="side-brand" data-view="today" aria-label="Zysham home">Z<span>.</span></button>
+      <button class="arc-trigger" id="arcTrigger" aria-expanded="false" aria-label="Open workspace menu"><span class="hamb"><i></i><i></i><i></i></span><b>Menu</b></button>
+      <nav aria-label="Workspace navigation">
+        <button class="nav active" data-view="today"><span>01</span> Planner</button>
+        <button class="nav" data-view="syllabus"><span>02</span> Syllabus</button>
+        <button class="nav" data-view="calendar"><span>03</span> Calendar</button>
+        <button class="nav" data-view="resources"><span>04</span> Resources</button>
+        <button class="nav" data-view="resources" data-open-quiz="true"><span>Q</span> Quick quiz</button>
+        <button class="nav" data-view="path"><span>05</span> Career path</button>
+        <button class="nav" data-view="experiences"><span>06</span> Experiences</button>
+        <button class="nav" data-view="aiJourney"><span>AI</span> AI Journey</button>
+        <div class="nav-bottom"><button id="themeToggle">Aurora Mild</button><button id="lensToggle">Student lens</button></div>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar"><button class="crumb" data-view="today">Home</button><span>›</span><button class="crumb" id="currentCrumb">Planner</button><div><span class="profile-dot" id="profileInitial">S</span><button id="helpButton">Ask a guide</button></div></header>
+
+      <section class="view active" id="today">
+        <div class="page-title"><div><p class="eyebrow">PLANNER / TODAY</p><h1>Make one thing clearer.</h1><p class="subcopy" id="welcomeCopy">Your plan is allowed to be small and useful.</p></div><button class="soft" id="addMission">+ Add mission</button></div>
+        <div class="today-grid">
+          <article class="card weekly"><p>WEEKLY GOAL</p><h2>Finish 8 study blocks</h2><div class="progress-line"><i style="width:50%"></i></div><small>4 of 8 completed · change anytime</small></article>
+          <article class="card upcoming"><p>UPCOMING <button class="icon" id="addUpcoming">+</button></p><ul><li><b>12</b><span>Biology unit test<small>Friday</small></span><em>●</em></li><li><b>14</b><span>Kinematics revision<small>Sunday</small></span><em>●</em></li></ul></article>
+          <article class="card mission"><p>TODAY'S MISSION</p><label><input type="checkbox"> Finish mole concept notes</label><label><input type="checkbox"> Solve 10 kinematics problems</label><label><input type="checkbox"> Ask one question in class</label></article>
+          <article class="card hours"><p>PROGRESS</p><div class="hour-ring"><b id="hours">4</b><span>/ 8h</span></div><button class="soft" id="logHours">Log study time</button></article>
+          <article class="card quote"><img src="assets/miso-peek.png" alt="Miso peeking"><div><p id="quoteTag">MISO SAYS</p><h2 id="quoteText">“Start with the part you can see.”</h2><button class="text-button" id="talkMiso">Talk to Miso →</button></div></article>
+          <article class="card streak"><p>RHYTHM</p><h2>4 days</h2><span>Gentle consistency counts.</span></article>
+        </div>
+        <section class="card todo-card"><div class="section-head"><div><p>SMART TO-DO TABLE</p><h2>Sort the noise. Do the important thing first.</h2></div><button class="primary" id="openTodo">+ Add task</button></div><form id="todoForm" hidden><input id="todoName" placeholder="e.g. buy rice"><select id="todoUrgency"><option value="urgent">Urgent</option><option value="not-urgent">Not urgent</option></select><select id="todoPriority"><option value="high">High priority</option><option value="low">Low priority</option></select><button>Add</button></form><div class="todo-scroll"><table><thead><tr><th>Done</th><th>Task</th><th>Urgency</th><th>Priority</th><th>Do next</th></tr></thead><tbody id="todoRows"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="resources"><div class="page-title"><div><p class="eyebrow">RESOURCES</p><h1>Study materials, made usable.</h1><p class="subcopy">Use one tool at a time: recall, test, then move on.</p></div><button class="primary" id="newCard">+ New flashcard</button></div><div class="resource-tabs"><button class="active">Flashcards</button><button>Formula sheets</button><button>Quizzes</button><button>PYQ & CBSE links</button><button>Mnemonics</button><button>Pomodoro</button></div><div class="resource-grid"><aside class="card collection-list"><p>MY COLLECTIONS</p><button class="active">Physics foundations <small>12 cards</small></button><button>Biology basics <small>8 cards</small></button><button>Chemistry terms <small>16 cards</small></button><button class="dashed">+ Create collection</button></aside><article class="card study-card"><div class="study-head"><span>PHYSICS FOUNDATIONS</span><button class="icon">•••</button></div><button class="flashcard" id="flashcard"><small>QUESTION</small><b id="flashQuestion">What does velocity measure?</b><em id="flashAnswer" hidden>Speed in a specific direction.</em><span id="flashPrompt">Tap to reveal answer</span></button><div class="flash-controls"><button id="previousCard">←</button><span id="cardNumber">1 / 3</span><button id="nextCard">→</button></div><button class="text-button" id="startQuiz">Start a quick quiz →</button></article></div></section>
+
+      <section class="view" id="syllabus"><div class="page-title"><div><p class="eyebrow">SYLLABUS</p><h1>Know what your route contains.</h1><p class="subcopy">Sample chapter data — use it to plan, not to predict exam weightage.</p></div><button class="soft">+ Add syllabus</button></div><div class="syllabus-pills"><button class="active" data-course="JEE">JEE</button><button data-course="NEET">NEET</button><button data-course="10th NCERT">10th NCERT</button><button data-course="11th NCERT">11th NCERT</button><button data-course="12th NCERT">12th NCERT</button><button>+</button></div><article class="card syllabus-detail"><div><p id="syllabusLabel">JEE / FOUNDATIONS</p><h2 id="syllabusTitle">A route is built chapter by chapter.</h2></div><div class="chapter-list" id="chapterList"></div></article></section>
+
+      <section class="view" id="calendar"><div class="page-title"><div><p class="eyebrow">CALENDAR</p><h1>Make room for what matters.</h1></div><div class="month-switch"><button>←</button><b>AUGUST 2026</b><button>→</button></div></div><div class="calendar-layout"><article class="card calendar-card"><div class="calendar-days">MON TUE WED THU FRI SAT SUN</div><div class="dates" id="dates"></div></article><aside class="card day-panel" id="dayPanel"><p id="dayLabel">TODAY / MON, 10 AUG</p><h2 id="dayTitle">Your study plan</h2><div id="dayTasks"><label><input type="checkbox"> Revise mole concept</label><label><input type="checkbox"> Finish biology notes</label></div><button class="soft" id="addDayTask">+ Add to this day</button></aside></div></section>
+
+      <section class="view" id="path"><div class="page-title"><div><p class="eyebrow">CAREER GUIDANCE / CBSE INDIA</p><h1>Explore before you decide.</h1><p class="subcopy">This is a guided reflection, not a verdict about your future.</p></div><button class="soft" id="parentPrompt">Parent conversation prompts</button></div><article class="card compass-card"><img src="assets/miso-peek.png" alt="Miso"><div><p>YOUR CAREER COMPASS</p><h2>What kind of work would you willingly return to?</h2><div class="compass-options"><button data-clue="problem">Solving a hard problem</button><button data-clue="people">Understanding people</button><button data-clue="making">Making something useful</button><button data-clue="money">Making sense of money</button></div><small id="clueText">Choose a clue. Miso will explain what it may open — and what it does not decide.</small></div></article><div class="path-cards"><article class="card stream-card" data-stream="Science"><p>SCIENCE</p><h2>Concepts, curiosity, practice.</h2><span>Often opens engineering, research, medicine, design and more.</span><ul><li>Needs steady foundations</li><li>Test the practice rhythm first</li></ul><button class="text-button choose-stream">See the honest picture →</button></article><article class="card stream-card" data-stream="Commerce"><p>COMMERCE</p><h2>Systems, choices, business.</h2><span>Often opens finance, economics, management and entrepreneurship.</span><ul><li>Numbers in context</li><li>Detail and decision-making</li></ul><button class="text-button choose-stream">See the honest picture →</button></article><article class="card stream-card" data-stream="Humanities"><p>HUMANITIES</p><h2>People, ideas, society.</h2><span>Often opens law, psychology, design, policy and communication.</span><ul><li>Reading and questioning</li><li>Perspective and expression</li></ul><button class="text-button choose-stream">See the honest picture →</button></article></div></section>
+    </main>
+
+    <aside class="journey-rail"><div class="rail-head"><p>YOUR PROGRESSION</p><button id="treeToggle">Tree view</button></div><p class="rail-copy">Choices branch. They do not lock you in. Click any stage to review it.</p><div class="choice-tree"><button class="tree-node future" data-view="path"><span>05</span><b>College plan</b><small>Shortlist routes & costs</small></button><button class="tree-node future" data-view="syllabus"><span>04</span><b>Entrance route</b><small>Test readiness & backups</small></button><button class="tree-node future" data-view="syllabus"><span>03</span><b>Subject combination</b><small>Check school options</small></button><button class="tree-node current" data-view="path"><span>02</span><b id="streamTree">Stream choice</b><small id="streamStatus">Explore your evidence</small><i>2 Compass clues gathered</i></button><button class="tree-node complete" data-view="today"><span>01</span><b>Class 10</b><small>Current stage</small><i>4 study blocks this week</i></button></div><div class="rail-note"><p>THIS STAGE</p><b>Build evidence, not pressure.</b><span>One tiny experiment can clarify the next branch.</span></div></aside>
+  </div>
+
+  <div class="guide-dock"><button class="guide-tab active" data-agent="miso"><img src="assets/miso-peek.png" alt="Miso"><span><b>Miso</b><small>Decision guide</small></span></button><button class="guide-tab" data-agent="ollie"><img src="assets/ollie-peek.png" alt="Ollie"><span><b>Ollie</b><small>Study guide</small></span></button></div>
+  <aside class="guide-panel" id="guidePanel" hidden><button class="close" id="closeGuide">×</button><img id="guideImage" src="assets/miso-peek.png" alt="Miso"><p id="guideLabel">MISO / DECISION GUIDE</p><h2 id="guideWords">You do not need to do every task. Choose the one that makes tomorrow easier.</h2><button class="primary" id="guideAction">Make a small plan →</button></aside>
+
+  <div class="modal" id="quizModal" hidden><div class="modal-card"><button class="close" data-close="quizModal">×</button><p class="eyebrow">PHYSICS FOUNDATIONS / QUIZ</p><span id="quizCount">01 / 03</span><h2 id="quizQuestion">Velocity is…</h2><button class="hint" id="quizHint">Need a hint?</button><p id="hintText" hidden>Think about what changes when direction changes.</p><div class="answers" id="quizAnswers"></div><p id="quizFeedback"></p><button class="primary" id="nextQuiz">Next question →</button></div></div>
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
 </html>
